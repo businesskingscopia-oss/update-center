@@ -12,13 +12,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -28,7 +24,6 @@ sealed interface OtaUiEffect {
 
 class OtaViewModel(application: Application) : AndroidViewModel(application) {
   private val appContext = application.applicationContext
-  private val settingsStore = OtaSettingsStore(appContext)
   private val repository = OtaRepository(appContext)
 
   val installedVersionCode: Long
@@ -56,22 +51,6 @@ class OtaViewModel(application: Application) : AndroidViewModel(application) {
     installedVersionName = packageInfo?.versionName ?: BuildConfig.VERSION_NAME
   }
 
-  val manifestUrl: StateFlow<String> =
-    settingsStore.manifestUrlFlow.stateIn(
-      scope = viewModelScope,
-      started = SharingStarted.Eagerly,
-      initialValue = BuildConfig.OTA_MANIFEST_URL,
-    )
-
-  val isPlaceholderUrl: StateFlow<Boolean> =
-    manifestUrl
-      .map { OtaSettingsStore.isPlaceholderUrl(it) }
-      .stateIn(
-        scope = viewModelScope,
-        started = SharingStarted.Eagerly,
-        initialValue = OtaSettingsStore.isPlaceholderUrl(BuildConfig.OTA_MANIFEST_URL),
-      )
-
   private val _updateState = MutableStateFlow<OtaUpdateState>(OtaUpdateState.Idle)
   val updateState: StateFlow<OtaUpdateState> = _updateState.asStateFlow()
 
@@ -86,37 +65,16 @@ class OtaViewModel(application: Application) : AndroidViewModel(application) {
   private var hasAttemptedAutoInstallAfterPermission = false
 
   init {
-    checkOnLaunch()
+    checkForUpdates(openDialogOnError = false)
   }
 
-  private fun checkOnLaunch() {
-    viewModelScope.launch {
-      val configuredUrl = settingsStore.manifestUrlFlow.first()
-      if (!OtaSettingsStore.isPlaceholderUrl(configuredUrl)) {
-        checkForUpdates(urlOverride = configuredUrl, openDialogOnError = false)
-      }
-    }
-  }
-
-  fun checkForUpdates(
-    urlOverride: String? = null,
-    openDialogOnError: Boolean = true,
-  ) {
+  fun checkForUpdates(openDialogOnError: Boolean = true) {
     checkJob?.cancel()
     checkJob =
       viewModelScope.launch {
-        val targetUrl = (urlOverride ?: manifestUrl.value).trim()
-        if (OtaSettingsStore.isPlaceholderUrl(targetUrl)) {
-          _updateState.value =
-            OtaUpdateState.Error(
-              message = "Manifest URL is still the placeholder. Enter your hosted version.json URL first.",
-            )
-          return@launch
-        }
-
         _updateState.value = OtaUpdateState.Checking
         try {
-          val manifest = repository.fetchManifest(targetUrl)
+          val manifest = repository.fetchManifest(MANIFEST_URL)
           if (OtaManifestParser.isUpdateAvailable(installedVersionCode, manifest.versionCode)) {
             _updateState.value = OtaUpdateState.UpdateAvailable(manifest)
             _showUpdateDialog.value = true
@@ -135,22 +93,6 @@ class OtaViewModel(application: Application) : AndroidViewModel(application) {
           }
         }
       }
-  }
-
-  fun saveManifestUrlAndCheck(newUrl: String) {
-    viewModelScope.launch {
-      settingsStore.saveManifestUrl(newUrl)
-      val saved = settingsStore.manifestUrlFlow.first()
-      checkForUpdates(urlOverride = saved, openDialogOnError = true)
-    }
-  }
-
-  fun resetManifestUrl() {
-    viewModelScope.launch {
-      settingsStore.resetToDefault()
-      _updateState.value = OtaUpdateState.Idle
-      _showUpdateDialog.value = false
-    }
   }
 
   fun openUpdateDialog() {
@@ -258,5 +200,10 @@ class OtaViewModel(application: Application) : AndroidViewModel(application) {
           retryableManifest = manifest,
         )
     }
+  }
+
+  companion object {
+    const val MANIFEST_URL: String =
+      "https://raw.githubusercontent.com/businesskingscopia-oss/update-center/main/spakifix%20apk/version.json"
   }
 }

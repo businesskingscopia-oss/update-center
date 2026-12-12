@@ -29,8 +29,6 @@ class MainActivity : ComponentActivity() {
       OtaStarterTheme {
         val updateState by otaViewModel.updateState.collectAsStateWithLifecycle()
         val showDialog by otaViewModel.showUpdateDialog.collectAsStateWithLifecycle()
-        val manifestUrl by otaViewModel.manifestUrl.collectAsStateWithLifecycle()
-        val isPlaceholderUrl by otaViewModel.isPlaceholderUrl.collectAsStateWithLifecycle()
 
         val unknownSourcesLauncher =
           rememberLauncherForActivityResult(
@@ -58,13 +56,9 @@ class MainActivity : ComponentActivity() {
         OtaStarterScreen(
           installedVersionName = otaViewModel.installedVersionName,
           installedVersionCode = otaViewModel.installedVersionCode,
-          manifestUrl = manifestUrl,
-          isPlaceholderUrl = isPlaceholderUrl,
           updateState = updateState,
           onCheckUpdates = { otaViewModel.checkForUpdates() },
           onOpenUpdateDialog = { otaViewModel.openUpdateDialog() },
-          onSaveManifestUrl = { otaViewModel.saveManifestUrlAndCheck(it) },
-          onResetManifestUrl = { otaViewModel.resetManifestUrl() },
         )
 
         if (showDialog) {

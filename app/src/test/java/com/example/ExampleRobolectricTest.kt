@@ -60,4 +60,12 @@ class ExampleRobolectricTest {
     assertTrue(OtaManifestParser.isUpdateAvailable(installedVersionCode = 1L, remoteVersionCode = manifest.versionCode))
     assertFalse(OtaManifestParser.isUpdateAvailable(installedVersionCode = 5L, remoteVersionCode = manifest.versionCode))
   }
+
+  @Test
+  fun `hardcoded manifest url matches build config`() {
+    val expected =
+      "https://raw.githubusercontent.com/businesskingscopia-oss/update-center/main/spakifix%20apk/version.json"
+    assertEquals(expected, BuildConfig.OTA_MANIFEST_URL)
+    assertEquals(expected, com.example.ota.OtaViewModel.MANIFEST_URL)
+  }
 }

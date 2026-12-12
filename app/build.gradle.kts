@@ -18,13 +18,13 @@ android {
     applicationId = "com.aistudio.otastarter.xkqmvp"
     minSdk = 24
     targetSdk = 36
-    versionCode = 2
-    versionName = "1.0.1"
+    versionCode = 3
+    versionName = "1.0.2"
 
     buildConfigField(
       "String",
       "OTA_MANIFEST_URL",
-      "\"https://raw.githubusercontent.com/YOUR_ORG/YOUR_REPO/main/version.json\""
+      "\"https://raw.githubusercontent.com/businesskingscopia-oss/update-center/main/spakifix%20apk/version.json\""
     )
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -106,7 +106,7 @@ dependencies {
   implementation(libs.androidx.compose.ui.graphics)
   implementation(libs.androidx.compose.ui.tooling.preview)
   implementation(libs.androidx.core.ktx)
-  implementation(libs.androidx.datastore.preferences)
+  // implementation(libs.androidx.datastore.preferences)
   implementation(libs.androidx.lifecycle.runtime.compose)
   implementation(libs.androidx.lifecycle.runtime.ktx)
   implementation(libs.androidx.lifecycle.viewmodel.compose)
@@ -215,7 +215,7 @@ abstract class ExportOtaApkTask : DefaultTask() {
       |{
       |  "versionCode": $vCode,
       |  "versionName": "$vName",
-      |  "apkUrl": "https://raw.githubusercontent.com/YOUR_ORG/YOUR_REPO/main/$versionedName",
+      |  "apkUrl": "https://raw.githubusercontent.com/businesskingscopia-oss/update-center/main/spakifix%20apk/$versionedName",
       |  "sha256": "$sha256",
       |  "releaseNotes": "Release v$vName (build $vCode)",
       |  "forceUpdate": false
