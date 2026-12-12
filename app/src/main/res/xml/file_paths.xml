@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Cache directory used by OtaDownloader for downloaded APKs (zero storage permissions required) -->
+    <cache-path
+        name="ota_updates_cache"
+        path="ota_updates/" />
+    <!-- Optional internal files directory fallback -->
+    <files-path
+        name="ota_updates_files"
+        path="ota_updates/" />
+</paths>

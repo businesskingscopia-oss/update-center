@@ -1,0 +1,6 @@
+{
+  "name": "OTA Starter",
+  "description": "Clean Kotlin and Jetpack Compose Android template with an Over-the-Air (OTA) APK self-update loop.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

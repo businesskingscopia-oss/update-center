@@ -1,0 +1,8 @@
+{
+  "versionCode": 2,
+  "versionName": "1.1.0",
+  "apkUrl": "https://github.com/YOUR_ORG/YOUR_REPO/releases/download/v1.1.0/ota-starter-v1.1.0-release.apk",
+  "sha256": "",
+  "releaseNotes": "Initial OTA release example. Replace apkUrl and sha256 with the generated values from ota-dist/version.json.",
+  "forceUpdate": false
+}

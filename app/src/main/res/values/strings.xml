@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">OTA Starter</string>
+    <string name="ota_subtitle">Self-Updating App Template</string>
+    <string name="ota_installed_version_label">Installed Version</string>
+    <string name="ota_status_section_title">Update Loop Status</string>
+    <string name="ota_check_now">Check for Updates</string>
+    <string name="ota_checking">Checking remote manifest…</string>
+    <string name="ota_up_to_date">You are on the latest version</string>
+    <string name="ota_update_available_title">Update Available</string>
+    <string name="ota_update_available_banner">Version %1$s (Build %2$d) is ready</string>
+    <string name="ota_view_update_dialog">Open Update Dialog</string>
+    <string name="ota_manifest_url_label">Remote Manifest URL (JSON)</string>
+    <string name="ota_manifest_url_hint">https://raw.githubusercontent.com/…/version.json</string>
+    <string name="ota_save_and_check">Save &amp; Check</string>
+    <string name="ota_reset_default">Reset Default</string>
+    <string name="ota_placeholder_title">Your App Features Here</string>
+    <string name="ota_placeholder_body">This starter handles startup version checks, streaming APK downloads, FileProvider URI sharing, and unknown-source install permissions automatically.</string>
+    <string name="ota_dialog_update_button">Update</string>
+    <string name="ota_dialog_later_button">Later</string>
+    <string name="ota_dialog_cancel_button">Cancel</string>
+    <string name="ota_dialog_retry_button">Retry</string>
+    <string name="ota_dialog_install_button">Install Now</string>
+    <string name="ota_dialog_grant_permission_button">Allow Installs</string>
+    <string name="ota_downloading_status">Downloading update…</string>
+    <string name="ota_verifying_status">Verifying APK integrity…</string>
+    <string name="ota_permission_needed_title">Permission Required</string>
+    <string name="ota_permission_needed_body">Allow \"%1$s\" to install apps in Android Settings. Once enabled, return here and installation will continue automatically.</string>
+    <string name="ota_ready_to_install_body">Update package downloaded and verified. Tap Install Now if the Android installer did not open automatically.</string>
+    <string name="ota_whats_new_label">What\'s New</string>
+    <string name="ota_version_transition">v%1$s (%2$d)  →  v%3$s (%4$d)</string>
+    <string name="ota_error_title">Update Failed</string>
+    <string name="ota_dismiss">Dismiss</string>
+    <string name="ota_unknown_error">Unable to complete the update check.</string>
+    <string name="ota_status_idle">Ready to check for updates</string>
+    <string name="ota_status_error_prefix">Check failed: %1$s</string>
+    <string name="ota_manifest_unconfigured">Remote manifest URL still points to the example placeholder. Replace OTA_MANIFEST_URL in build.gradle.kts or enter your live version.json URL below to test.</string>
+</resources>
