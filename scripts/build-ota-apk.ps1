@@ -1,5 +1,5 @@
 param(
-    [string]$OutputDir = ".\ota-dist",
+    [string]$OutputDir = ".\spakifix apk",
     [ValidateSet("debug", "release")]
     [string]$Variant = "debug"
 )

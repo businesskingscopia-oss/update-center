@@ -38,7 +38,9 @@ export KEY_PASSWORD="your-key-password"
   ```
 
 ### What Gets Exported to Your Target Folder
-Running either `exportOtaDebugApk` or `exportOtaReleaseApk` leaves Gradle's standard `app/build/outputs/apk/` intact and writes three files into your `-PapkOutputDir` folder:
+By default (when `-PapkOutputDir` is omitted), running `./gradlew exportOtaDebugApk` or `./gradlew exportOtaReleaseApk` outputs to the **`spakifix apk/`** folder in the project root. You can override it anytime with `-PapkOutputDir=/your/custom/folder`.
+
+Running either task leaves Gradle's standard `app/build/outputs/apk/` intact and writes three files into your output folder:
 1. `ota-starter-v<versionName>-<variant>.apk` (versioned APK)
 2. `latest.apk` (copy for convenience)
 3. `version.json` (auto-populated with `versionCode`, `versionName`, and the exact `sha256` checksum of the built APK)

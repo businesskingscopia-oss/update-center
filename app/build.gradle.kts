@@ -239,7 +239,7 @@ fun registerOtaExportTask(taskName: String, variant: String, assembleTaskName: S
   val outputDirProp =
     providers.gradleProperty("apkOutputDir")
       .orElse(providers.environmentVariable("OTA_OUTPUT_DIR"))
-      .orElse(layout.projectDirectory.dir("../ota-dist").asFile.absolutePath)
+      .orElse(layout.projectDirectory.dir("../spakifix apk").asFile.absolutePath)
   val apkDir = layout.buildDirectory.dir("outputs/apk/$variant")
   val vCode = android.defaultConfig.versionCode ?: 1
   val vName = android.defaultConfig.versionName ?: "1.0.0"

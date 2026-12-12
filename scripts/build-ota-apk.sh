@@ -7,7 +7,7 @@ set -euo pipefail
 #   ./scripts/build-ota-apk.sh "$HOME/Desktop/ota-releases" debug
 #   ./scripts/build-ota-apk.sh "$HOME/Desktop/ota-releases" release
 
-OUTPUT_DIR="${1:-./ota-dist}"
+OUTPUT_DIR="${1:-./spakifix apk}"
 VARIANT="${2:-debug}"
 
 case "$VARIANT" in

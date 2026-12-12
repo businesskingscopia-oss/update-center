@@ -1,0 +1,8 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "apkUrl": "https://raw.githubusercontent.com/YOUR_ORG/YOUR_REPO/main/ota-starter-v1.0.0-debug.apk",
+  "sha256": "e1d706e6670ab5ada1d36a48ce27098e302abc6faf22d2850899edd65a918492",
+  "releaseNotes": "Release v1.0.0 (build 1)",
+  "forceUpdate": false
+}
