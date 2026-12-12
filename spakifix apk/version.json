@@ -1,8 +1,8 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0.0",
-  "apkUrl": "https://raw.githubusercontent.com/YOUR_ORG/YOUR_REPO/main/ota-starter-v1.0.0-debug.apk",
-  "sha256": "e1d706e6670ab5ada1d36a48ce27098e302abc6faf22d2850899edd65a918492",
-  "releaseNotes": "Release v1.0.0 (build 1)",
+  "versionCode": 2,
+  "versionName": "1.0.1",
+  "apkUrl": "https://raw.githubusercontent.com/YOUR_ORG/YOUR_REPO/main/ota-starter-v1.0.1-debug.apk",
+  "sha256": "572375b66c69927de013d713d506fcb669fb9a95c9c41132463fca5293b540cb",
+  "releaseNotes": "Release v1.0.1 (build 2)",
   "forceUpdate": false
 }

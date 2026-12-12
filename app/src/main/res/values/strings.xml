@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">OTA Starter</string>
     <string name="ota_subtitle">Self-Updating App Template</string>
+    <string name="ota_update_success_banner">Update Successful! Running v%1$s</string>
     <string name="ota_installed_version_label">Installed Version</string>
     <string name="ota_status_section_title">Update Loop Status</string>
     <string name="ota_check_now">Check for Updates</string>

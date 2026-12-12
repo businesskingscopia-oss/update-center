@@ -104,6 +104,8 @@ fun OtaStarterScreen(
           installedVersionCode = installedVersionCode,
         )
 
+        UpdateSuccessBannerCard(installedVersionName = installedVersionName)
+
         AnimatedVisibility(visible = isPlaceholderUrl) {
           Surface(
             color = MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.65f),
@@ -491,6 +493,33 @@ private fun FeaturePlaceholderCard() {
           color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
       }
+    }
+  }
+}
+
+@Composable
+private fun UpdateSuccessBannerCard(installedVersionName: String) {
+  Surface(
+    shape = RoundedCornerShape(18.dp),
+    color = MaterialTheme.colorScheme.secondaryContainer,
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.5f)),
+    modifier = Modifier.fillMaxWidth().testTag("update_success_banner"),
+  ) {
+    Row(
+      modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
+      horizontalArrangement = Arrangement.spacedBy(12.dp),
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      Icon(
+        imageVector = Icons.Rounded.CheckCircle,
+        contentDescription = null,
+        tint = MaterialTheme.colorScheme.onSecondaryContainer,
+      )
+      Text(
+        text = stringResource(R.string.ota_update_success_banner, installedVersionName),
+        style = MaterialTheme.typography.titleMedium,
+        color = MaterialTheme.colorScheme.onSecondaryContainer,
+      )
     }
   }
 }
